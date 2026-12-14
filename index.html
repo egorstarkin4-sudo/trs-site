@@ -4,77 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cuxnbszrqacvizqskiar.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>TRS Portal — Вход и регистрация</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cuxnbszrqacvizqskiar.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>TRS — Вход и регистрация</title>
+  <link rel="icon" href="./assets/img/trs_avatar.png" type="image/png" />
   <link rel="stylesheet" href="./assets/css/obsidian.css" />
 </head>
 <body>
-  <div class="auth-shell">
-    <aside class="auth-brand-panel">
-      <div class="brand-row">
-        <div class="brand-mark">T</div>
-        <div>
-          <div class="brand-name">TRS Portal</div>
-          <div class="brand-ver">Release 1.0.1 · 26.4 Fabric</div>
+  <div class="noir-bg-wrap"><img class="noir-bg-img" src="./assets/img/trs_bg.jpg" alt="" /></div>
+  <div class="noir-bg-fade"></div>
+
+  <main class="noir-auth-stage">
+    <section class="glass noir-auth-card anim-in">
+      <div class="auth-header-row">
+        <div class="brand-lockup">
+          <img class="brand-avatar" src="./assets/img/trs_avatar.png" alt="TRS" />
+          <span class="trs-word" style="font-size: 32px;">
+            <span class="ch">T</span><span class="ch">R</span><span class="ch">S</span>
+          </span>
         </div>
+        <span class="auth-ver">1.0.1</span>
       </div>
 
-      <div class="hero-copy">
-        <div class="dot-badge"><span class="dot blue"></span>Доступ по единому ключу</div>
-        <h1>Закрытый доступ к TRS 26.4</h1>
-        <p>Регистрация открыта только по одноразовому ключу от администратора. Этот же ключ автоматически становится вашей лицензией для запуска лаунчера.</p>
+      <div class="tabs-line" role="tablist">
+        <button type="button" id="tab-login" class="tab-btn active" role="tab" aria-selected="true">Вход</button>
+        <button type="button" id="tab-register" class="tab-btn" role="tab" aria-selected="false">Регистрация</button>
+        <div id="tab-indicator" class="tab-indicator"></div>
       </div>
 
-      <div class="spec-ledger">
-        <div class="spec-row"><span>Защита выдачи</span><span>Signed URL 60s · SHA-256</span></div>
-        <div class="spec-row"><span>Привязка устройства</span><span>HWID + Custom OpenJDK 25</span></div>
-        <div class="spec-row"><span>Хранение клиента</span><span>RAM-only · AES-256-GCM · TRS1</span></div>
-        <div class="spec-row"><span>Авторизация</span><span>1 ключ · Supabase RLS</span></div>
-      </div>
-    </aside>
+      <h2 id="auth-heading" class="hidden">Вход в аккаунт</h2>
 
-    <main class="auth-form-stage">
-      <section class="auth-card">
-        <div class="seg-tabs" role="tablist">
-          <button type="button" id="tab-login" class="seg-btn active" role="tab" aria-selected="true">Вход</button>
-          <button type="button" id="tab-register" class="seg-btn" role="tab" aria-selected="false">Регистрация</button>
+      <div id="auth-alert" class="alert hidden"></div>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="wrap-key" class="field hidden">
+          <label for="input-key">Ключ приглашения</label>
+          <input id="input-key" class="input mono" placeholder="TRS-30D-XXXX-XXXX-XXXX" autocomplete="off" />
         </div>
 
-        <h2 id="auth-heading" class="card-title" style="font-size: 22px;">Вход в аккаунт</h2>
+        <div id="wrap-nick" class="field hidden">
+          <label for="input-nick">Никнейм</label>
+          <input id="input-nick" class="input" maxlength="16" placeholder="SadeWow" autocomplete="username" />
+        </div>
 
-        <div id="auth-alert" class="alert hidden"></div>
+        <div class="field">
+          <label for="input-email">Почта</label>
+          <input id="input-email" type="email" class="input" required placeholder="name@example.com" autocomplete="email" />
+        </div>
 
-        <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
-          <div id="wrap-key" class="field hidden">
-            <label for="input-key">Ключ приглашения (выдаётся админом)</label>
-            <input id="input-key" class="input mono" placeholder="TRS-30D-XXXX-XXXX-XXXX" autocomplete="off" />
-          </div>
+        <div class="field">
+          <label for="input-password">Пароль</label>
+          <input id="input-password" type="password" class="input" required placeholder="Минимум 8 символов" autocomplete="current-password" />
+        </div>
 
-          <div id="wrap-nick" class="field hidden">
-            <label for="input-nick">Никнейм в Minecraft</label>
-            <input id="input-nick" class="input" maxlength="16" placeholder="SadeWow" autocomplete="username" />
-          </div>
+        <button type="submit" id="btn-submit" class="btn btn-primary btn-full" style="margin-top:4px;">Войти</button>
+      </form>
 
-          <div class="field">
-            <label for="input-email">Email</label>
-            <input id="input-email" type="email" class="input" required placeholder="name@example.com" autocomplete="email" />
-          </div>
+      <p id="auth-hint" style="font-size: 12px; color: var(--text-muted);">
+        Регистрация открыта только по единому ключу доступа.
+      </p>
+    </section>
+  </main>
 
-          <div class="field">
-            <label for="input-password">Пароль</label>
-            <input id="input-password" type="password" class="input" required placeholder="Минимум 8 символов" autocomplete="current-password" />
-          </div>
-
-          <button type="submit" id="btn-submit" class="btn btn-primary btn-full">Войти</button>
-        </form>
-
-        <p id="auth-hint" class="card-desc" style="font-size: 12px; color: var(--text-muted);">
-          Нет аккаунта? Переключитесь на «Регистрация» и введите ключ, выданный администратором.
-        </p>
-      </section>
-    </main>
-  </div>
-
+  <script src="./assets/js/anime.min.js"></script>
+  <script src="./assets/js/motion.js" defer></script>
   <script type="module" src="./assets/js/auth.js"></script>
 </body>
 </html>
