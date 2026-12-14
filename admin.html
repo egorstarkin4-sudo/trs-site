@@ -90,14 +90,21 @@
         <p class="card-desc">Ключ используется один раз для регистрации на сайте и сразу становится лицензией для лаунчера. В базе хранится только SHA-256.</p>
         <form id="gen-key-form" class="gen-form-row">
           <div class="field">
-            <label for="gen-days">Срок лицензии</label>
-            <select id="gen-days" class="select">
-              <option value="7">7 дней</option>
-              <option value="30" selected>30 дней</option>
-              <option value="90">90 дней</option>
-              <option value="365">365 дней</option>
-              <option value="9999">Навсегда (Lifetime)</option>
-            </select>
+            <label for="gen-days-trigger">Срок лицензии</label>
+            <input type="hidden" id="gen-days" value="30" />
+            <div class="custom-select" id="gen-days-select">
+              <button type="button" id="gen-days-trigger" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="gen-days-label">30 дней</span>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="custom-select-menu" role="listbox">
+                <button type="button" class="custom-select-option" data-value="7" role="option"><span>7 дней</span><span class="opt-check"></span></button>
+                <button type="button" class="custom-select-option selected" data-value="30" role="option" aria-selected="true"><span>30 дней</span><span class="opt-check"></span></button>
+                <button type="button" class="custom-select-option" data-value="90" role="option"><span>90 дней</span><span class="opt-check"></span></button>
+                <button type="button" class="custom-select-option" data-value="365" role="option"><span>365 дней</span><span class="opt-check"></span></button>
+                <button type="button" class="custom-select-option" data-value="9999" role="option"><span>Навсегда (Lifetime)</span><span class="opt-check"></span></button>
+              </div>
+            </div>
           </div>
           <div class="field">
             <label for="gen-label">Метка / кому выдан</label>

@@ -240,4 +240,41 @@ document.getElementById("btn-adm-logout").addEventListener("click", () => {
   window.location.replace("./index.html");
 });
 
+// Custom Obsidian Select controller
+const customSelect = document.getElementById("gen-days-select");
+const selectTrigger = document.getElementById("gen-days-trigger");
+const selectLabel = document.getElementById("gen-days-label");
+const selectHidden = document.getElementById("gen-days");
+
+if (customSelect && selectTrigger) {
+  selectTrigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = customSelect.classList.toggle("open");
+    selectTrigger.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  customSelect.querySelectorAll(".custom-select-option").forEach((opt) => {
+    opt.addEventListener("click", () => {
+      const val = opt.dataset.value;
+      const text = opt.querySelector("span").textContent;
+      selectHidden.value = val;
+      selectLabel.textContent = text;
+      customSelect.querySelectorAll(".custom-select-option").forEach((o) => {
+        const sel = o === opt;
+        o.classList.toggle("selected", sel);
+        o.setAttribute("aria-selected", String(sel));
+      });
+      customSelect.classList.remove("open");
+      selectTrigger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!customSelect.contains(e.target)) {
+      customSelect.classList.remove("open");
+      selectTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
 loadDashboard();

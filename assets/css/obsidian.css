@@ -496,6 +496,107 @@ a:hover { text-decoration: underline; }
 
 .actions-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+/* Custom Obsidian Dropdown (replaces ugly native browser <select>) */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.custom-select-trigger:hover { background: var(--raised); }
+.custom-select.open .custom-select-trigger,
+.custom-select-trigger:focus-visible { border-color: var(--accent); outline: none; }
+
+.select-chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  transition: transform 150ms ease, color 150ms ease;
+  flex-shrink: 0;
+}
+.custom-select.open .select-chevron { transform: rotate(180deg); color: var(--accent); }
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.custom-select.open .custom-select-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.custom-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-sec);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.custom-select-option:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.custom-select-option.selected {
+  background: var(--raised);
+  border-color: var(--border);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.opt-check {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.custom-select-option.selected .opt-check {
+  background: var(--accent);
+}
+
 @media (max-width: 960px) {
   .auth-shell { grid-template-columns: 1fr; }
   .auth-brand-panel { border-right: none; border-bottom: 1px solid var(--border); padding: 32px 24px; }
