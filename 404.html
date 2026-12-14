@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — TRS Portal</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self';" />
+  <title>404 — TRS</title>
+  <link rel="icon" href="./assets/img/trs_avatar.png" type="image/png" />
   <link rel="stylesheet" href="./assets/css/obsidian.css" />
 </head>
 <body>
-  <main class="auth-form-stage" style="min-height:100vh;">
-    <section class="auth-card" style="text-align:center;align-items:center;">
-      <div class="mono" style="font-size:36px;font-weight:600;">404</div>
-      <p class="card-desc">Страница не найдена.</p>
-      <a href="./index.html" class="btn btn-primary">Вернуться ко входу</a>
+  <div class="noir-bg-wrap"><img class="noir-bg-img" src="./assets/img/trs_bg.jpg" alt="" /></div>
+  <div class="noir-bg-fade"></div>
+  <main class="noir-auth-stage">
+    <section class="glass noir-auth-card" style="text-align:center; align-items:center;">
+      <div class="mono" style="font-size:36px; font-weight:500;">404</div>
+      <p class="card-desc">Страница не найдена</p>
+      <a href="./index.html" class="btn btn-primary btn-full">Вернуться ко входу</a>
     </section>
   </main>
 </body>

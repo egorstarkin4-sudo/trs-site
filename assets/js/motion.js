@@ -59,7 +59,13 @@
         opacity: [0, 1],
         duration: 600,
         delay: anime.stagger(65, { start: 80 }),
-        easing: 'easeOutExpo'
+        easing: 'easeOutExpo',
+        complete: () => {
+          panels.forEach((el) => {
+            el.style.transform = '';
+            el.style.opacity = '';
+          });
+        }
       });
     }
   }

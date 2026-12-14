@@ -245,12 +245,19 @@ const customSelect = document.getElementById("gen-days-select");
 const selectTrigger = document.getElementById("gen-days-trigger");
 const selectLabel = document.getElementById("gen-days-label");
 const selectHidden = document.getElementById("gen-days");
+const selectPanel = customSelect ? customSelect.closest(".panel") : null;
+
+function setSelectOpen(open) {
+  if (!customSelect || !selectTrigger) return;
+  customSelect.classList.toggle("open", open);
+  selectTrigger.setAttribute("aria-expanded", String(open));
+  if (selectPanel) selectPanel.classList.toggle("select-open", open);
+}
 
 if (customSelect && selectTrigger) {
   selectTrigger.addEventListener("click", (e) => {
     e.stopPropagation();
-    const isOpen = customSelect.classList.toggle("open");
-    selectTrigger.setAttribute("aria-expanded", String(isOpen));
+    setSelectOpen(!customSelect.classList.contains("open"));
   });
 
   customSelect.querySelectorAll(".custom-select-option").forEach((opt) => {
@@ -264,15 +271,19 @@ if (customSelect && selectTrigger) {
         o.classList.toggle("selected", sel);
         o.setAttribute("aria-selected", String(sel));
       });
-      customSelect.classList.remove("open");
-      selectTrigger.setAttribute("aria-expanded", "false");
+      setSelectOpen(false);
     });
   });
 
   document.addEventListener("click", (e) => {
     if (!customSelect.contains(e.target)) {
-      customSelect.classList.remove("open");
-      selectTrigger.setAttribute("aria-expanded", "false");
+      setSelectOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setSelectOpen(false);
     }
   });
 }
