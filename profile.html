@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cuxnbszrqacvizqskiar.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>TRS Portal — Личный кабинет</title>
+  <link rel="stylesheet" href="./assets/css/obsidian.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">T</div>
+        <div>
+          <div class="brand-name">TRS Portal</div>
+          <div id="sb-release" class="brand-ver">Release 1.0.1</div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-label">Навигация</div>
+        <a href="./profile.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Профиль
+        </a>
+        <a href="#download-card" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать лаунчер
+        </a>
+        <a id="nav-admin" href="./admin.html" class="nav-item hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Админ-панель
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div id="sb-avatar" class="user-avatar">T</div>
+        <div style="min-width:0;">
+          <div id="sb-nick" style="font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Загрузка...</div>
+          <div id="sb-uid" class="mono" style="font-size:10px;color:var(--text-muted);">UID #—</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Личный кабинет</h1>
+          <div id="profile-meta" class="page-meta">Загрузка данных аккаунта...</div>
+        </div>
+        <div class="actions-row">
+          <a id="btn-top-admin" href="./admin.html" class="btn btn-secondary hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Админ-панель
+          </a>
+          <button type="button" id="btn-logout" class="btn btn-secondary">Выйти</button>
+        </div>
+      </header>
+
+      <div id="profile-alert" class="alert hidden"></div>
+
+      <section class="grid-3">
+        <div class="card">
+          <div class="stat-label">Статус подписки</div>
+          <div class="stat-val"><span id="dot-status" class="dot muted"></span><span id="val-status">—</span></div>
+          <div id="sub-status" class="stat-sub">—</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Привязка HWID</div>
+          <div class="stat-val"><span id="dot-hwid" class="dot blue"></span><span id="val-hwid" class="mono" style="font-size:15px;">—</span></div>
+          <div id="sub-hwid" class="stat-sub">Привязывается при первом запуске</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Защита выдачи</div>
+          <div class="stat-val"><span class="dot muted"></span><span>Signed URL 60s</span></div>
+          <div class="stat-sub">RLS · SHA-256 · Custom JVM</div>
+        </div>
+      </section>
+
+      <section id="download-card" class="card card-lg">
+        <div class="download-banner">
+          <div style="display:flex;flex-direction:column;gap:8px;max-width:680px;">
+            <div class="dot-badge"><span class="dot green"></span><span id="dl-ver-badge">Windows x64 · Версия 1.0.1</span></div>
+            <h2 class="card-title" style="font-size:22px;">Скачать TRS Launcher</h2>
+            <p class="card-desc">Подписанная ссылка выдаётся на 60 секунд. При первом запуске лаунчер сам установит кастомную защищённую OpenJDK 25 (TRS1), Minecraft 26.4 Fabric и фоновую защиту trs_guard.</p>
+            <div id="dl-sha" class="mono" style="font-size:11px;color:var(--text-muted);">SHA-256: —</div>
+          </div>
+          <button type="button" id="btn-download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать .zip
+          </button>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Единый ключ лицензии</h2>
+          <p class="card-desc">Для входа в trs_launcher.exe используйте тот же ключ, который вы ввели при регистрации. После первого входа он сохраняется в Windows DPAPI.</p>
+          <div class="key-display">
+            <span id="val-key-prefix" class="mono" style="font-size:13px;">TRS-••••</span>
+            <span class="dot-badge"><span class="dot blue"></span>Привязан к аккаунту</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Настройки профиля</h2>
+          <form id="nick-form" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label for="edit-nick">Никнейм в Minecraft</label>
+              <input id="edit-nick" class="input" maxlength="16" required placeholder="SadeWow" />
+            </div>
+            <button type="submit" id="btn-save-nick" class="btn btn-secondary" style="width:fit-content;">Сохранить ник</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./assets/js/profile.js"></script>
+</body>
+</html>
