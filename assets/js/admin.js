@@ -240,33 +240,54 @@ document.getElementById("btn-adm-logout").addEventListener("click", () => {
   window.location.replace("./index.html");
 });
 
-// Custom Obsidian Select controller
+// Custom Obsidian Select controller (portaled to body so glass stacking contexts can never clip it)
 const customSelect = document.getElementById("gen-days-select");
 const selectTrigger = document.getElementById("gen-days-trigger");
+const selectMenu = customSelect ? customSelect.querySelector(".custom-select-menu") : null;
 const selectLabel = document.getElementById("gen-days-label");
 const selectHidden = document.getElementById("gen-days");
 const selectPanel = customSelect ? customSelect.closest(".panel") : null;
 
-function setSelectOpen(open) {
-  if (!customSelect || !selectTrigger) return;
-  customSelect.classList.toggle("open", open);
-  selectTrigger.setAttribute("aria-expanded", String(open));
-  if (selectPanel) selectPanel.classList.toggle("select-open", open);
+function positionSelectMenu() {
+  if (!selectTrigger || !selectMenu || !selectMenu.classList.contains("open")) return;
+  const r = selectTrigger.getBoundingClientRect();
+  selectMenu.style.left = `${r.left}px`;
+  selectMenu.style.width = `${r.width}px`;
+  const menuH = selectMenu.offsetHeight || 190;
+  const spaceBelow = window.innerHeight - r.bottom - 12;
+  if (spaceBelow < menuH && r.top > menuH + 12) {
+    selectMenu.style.top = `${r.top - menuH - 6}px`;
+  } else {
+    selectMenu.style.top = `${r.bottom + 6}px`;
+  }
 }
 
-if (customSelect && selectTrigger) {
+function setSelectOpen(open) {
+  if (!customSelect || !selectTrigger || !selectMenu) return;
+  customSelect.classList.toggle("open", open);
+  selectMenu.classList.toggle("open", open);
+  selectTrigger.setAttribute("aria-expanded", String(open));
+  if (selectPanel) selectPanel.classList.toggle("select-open", open);
+  if (open) {
+    positionSelectMenu();
+  }
+}
+
+if (customSelect && selectTrigger && selectMenu) {
+  document.body.appendChild(selectMenu);
+
   selectTrigger.addEventListener("click", (e) => {
     e.stopPropagation();
     setSelectOpen(!customSelect.classList.contains("open"));
   });
 
-  customSelect.querySelectorAll(".custom-select-option").forEach((opt) => {
+  selectMenu.querySelectorAll(".custom-select-option").forEach((opt) => {
     opt.addEventListener("click", () => {
       const val = opt.dataset.value;
       const text = opt.querySelector("span").textContent;
       selectHidden.value = val;
       selectLabel.textContent = text;
-      customSelect.querySelectorAll(".custom-select-option").forEach((o) => {
+      selectMenu.querySelectorAll(".custom-select-option").forEach((o) => {
         const sel = o === opt;
         o.classList.toggle("selected", sel);
         o.setAttribute("aria-selected", String(sel));
@@ -275,8 +296,11 @@ if (customSelect && selectTrigger) {
     });
   });
 
+  window.addEventListener("scroll", positionSelectMenu, { passive: true });
+  window.addEventListener("resize", positionSelectMenu, { passive: true });
+
   document.addEventListener("click", (e) => {
-    if (!customSelect.contains(e.target)) {
+    if (!customSelect.contains(e.target) && !selectMenu.contains(e.target)) {
       setSelectOpen(false);
     }
   });

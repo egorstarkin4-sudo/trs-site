@@ -537,9 +537,7 @@ a:hover { text-decoration: underline; }
 .custom-select.open .select-chevron { transform: rotate(180deg); color: var(--accent); }
 
 .custom-select-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0; right: 0;
+  position: fixed;
   background: #14171D;
   border: 1px solid var(--hairline-strong);
   border-radius: 8px;
@@ -547,10 +545,11 @@ a:hover { text-decoration: underline; }
   display: none;
   flex-direction: column;
   gap: 2px;
-  z-index: 100;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  z-index: 9999;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
 }
-.custom-select.open .custom-select-menu { display: flex; }
+.custom-select.open .custom-select-menu,
+.custom-select-menu.open { display: flex; }
 
 .custom-select-option {
   height: 34px;
